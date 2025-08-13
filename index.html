@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação de Funcionários</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- TELA DE LOGIN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Sistema de Avaliação</h1>
+                <p>Acesso para Autoavaliação</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginMatricula">Matrícula:</label>
+                    <input type="text" id="loginMatricula" name="matricula" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginSenha">Senha:</label>
+                    <input type="password" id="loginSenha" name="senha" required>
+                </div>
+                <button type="submit" class="login-btn">Entrar</button>
+                <button type="button" class="gestor-btn" onclick="acessoGestor()">Acesso Gestor</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" id="mainSystem" style="display: none;">
+        <header>
+            <div class="header-content">
+                <h1>Sistema de Avaliação de Funcionários</h1>
+                <div class="user-info" id="userInfo"></div>
+                <button class="logout-btn" onclick="logout()">Sair</button>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('avaliacao')">Avaliação</button>
+            <button class="tab-btn" onclick="showTab('relatorios')">Relatórios</button>
+            <button class="tab-btn" id="comparacaoTab" onclick="showTab('comparacao')" style="display: none;">Comparação</button>
+        </nav>
+
+        <!-- TAB AVALIAÇÃO -->
+        <div id="avaliacao" class="tab-content active">
+            <form id="avaliacaoForm">
+                <div class="form-section">
+                    <h2>Dados da Avaliação</h2>
+                    
+                    <div class="form-group">
+                        <label for="funcionario">Funcionário:</label>
+                        <select id="funcionario" name="funcionario" required>
+                            <option value="">Selecione um funcionário</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoAvaliacao">Tipo de Avaliação:</label>
+                        <select id="tipoAvaliacao" name="tipoAvaliacao" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="autoavaliacao">Autoavaliação (Funcionário)</option>
+                            <option value="gestao">Avaliação do Gestor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- GRUPO 1 - PREPARO E QUALIFICAÇÃO -->
+                <div class="form-section">
+                    <h3>Grupo 1 - Preparo e Qualificação</h3>
+                    
+                    <div class="criteria-group">
+                        <div class="criterion">
+                            <label>Conhecimento Técnico:</label>
+                            <div class="rating-buttons" data-criterion="conhecimentoTecnico">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="conhecimentoTecnico" name="conhecimentoTecnico" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Capacidade Analítica:</label>
+                            <div class="rating-buttons" data-criterion="capacidadeAnalitica">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="capacidadeAnalitica" name="capacidadeAnalitica" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Introdução de Novas Práticas:</label>
+                            <div class="rating-buttons" data-criterion="introducaoNovasPraticas">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="introducaoNovasPraticas" name="introducaoNovasPraticas" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Organização:</label>
+                            <div class="rating-buttons" data-criterion="organizacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="organizacao" name="organizacao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Comunicação:</label>
+                            <div class="rating-buttons" data-criterion="comunicacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="comunicacao" name="comunicacao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Geração de Conhecimento:</label>
+                            <div class="rating-buttons" data-criterion="geracaoConhecimento">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="geracaoConhecimento" name="geracaoConhecimento" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Autodesenvolvimento:</label>
+                            <div class="rating-buttons" data-criterion="autodesenvolvimento">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="autodesenvolvimento" name="autodesenvolvimento" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRUPO 2 - CAPACIDADE DE TRABALHO EM EQUIPE -->
+                <div class="form-section">
+                    <h3>Grupo 2 - Capacidade de Trabalho em Equipe</h3>
+                    
+                    <div class="criteria-group">
+                        <div class="criterion">
+                            <label>Interação:</label>
+                            <div class="rating-buttons" data-criterion="interacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="interacao" name="interacao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Interlocução:</label>
+                            <div class="rating-buttons" data-criterion="interlocucao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="interlocucao" name="interlocucao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Cooperação:</label>
+                            <div class="rating-buttons" data-criterion="cooperacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="cooperacao" name="cooperacao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Motivação:</label>
+                            <div class="rating-buttons" data-criterion="motivacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="motivacao" name="motivacao" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRUPO 3 - COMPROMISSO COM RESULTADOS -->
+                <div class="form-section">
+                    <h3>Grupo 3 - Compromisso com Resultados</h3>
+                    
+                    <div class="criteria-group">
+                        <div class="criterion">
+                            <label>Orientação para Eficiência e Eficácia:</label>
+                            <div class="rating-buttons" data-criterion="orientacaoEficiencia">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="orientacaoEficiencia" name="orientacaoEficiencia" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Busca de Orientação:</label>
+                            <div class="rating-buttons" data-criterion="buscaOrientacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="buscaOrientacao" name="buscaOrientacao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Foco em Superação:</label>
+                            <div class="rating-buttons" data-criterion="focoSuperacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="focoSuperacao" name="focoSuperacao" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRUPO 4 - VISÃO INSTITUCIONAL -->
+                <div class="form-section">
+                    <h3>Grupo 4 - Visão Institucional</h3>
+                    
+                    <div class="criteria-group">
+                        <div class="criterion">
+                            <label>Interesse pela Instituição:</label>
+                            <div class="rating-buttons" data-criterion="interesseInstituicao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="interesseInstituicao" name="interesseInstituicao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Compromisso com Valores:</label>
+                            <div class="rating-buttons" data-criterion="compromissoValores">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="compromissoValores" name="compromissoValores" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Articulação:</label>
+                            <div class="rating-buttons" data-criterion="articulacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="articulacao" name="articulacao" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRUPO 5 - CARACTERÍSTICAS COMPORTAMENTAIS -->
+                <div class="form-section">
+                    <h3>Grupo 5 - Características Comportamentais</h3>
+                    
+                    <div class="criteria-group">
+                        <div class="criterion">
+                            <label>Equilíbrio:</label>
+                            <div class="rating-buttons" data-criterion="equilibrio">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="equilibrio" name="equilibrio" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Relacionamento Interpessoal:</label>
+                            <div class="rating-buttons" data-criterion="relacionamentoInterpessoal">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="relacionamentoInterpessoal" name="relacionamentoInterpessoal" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Iniciativa:</label>
+                            <div class="rating-buttons" data-criterion="iniciativa">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="iniciativa" name="iniciativa" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Automotivação:</label>
+                            <div class="rating-buttons" data-criterion="automotivacao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="automotivacao" name="automotivacao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Empatia:</label>
+                            <div class="rating-buttons" data-criterion="empatia">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="empatia" name="empatia" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Discrição:</label>
+                            <div class="rating-buttons" data-criterion="discricao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="discricao" name="discricao" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Disciplina:</label>
+                            <div class="rating-buttons" data-criterion="disciplina">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="disciplina" name="disciplina" required>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Capacidade de Concentração:</label>
+                            <div class="rating-buttons" data-criterion="capacidadeConcentracao">
+                                <button type="button" class="rating-btn" data-value="1">1</button>
+                                <button type="button" class="rating-btn" data-value="2">2</button>
+                                <button type="button" class="rating-btn" data-value="3">3</button>
+                                <button type="button" class="rating-btn" data-value="4">4</button>
+                                <button type="button" class="rating-btn" data-value="5">5</button>
+                                <button type="button" class="rating-btn" data-value="6">6</button>
+                                <button type="button" class="rating-btn" data-value="7">7</button>
+                                <button type="button" class="rating-btn" data-value="8">8</button>
+                                <button type="button" class="rating-btn" data-value="9">9</button>
+                                <button type="button" class="rating-btn" data-value="10">10</button>
+                            </div>
+                            <input type="hidden" id="capacidadeConcentracao" name="capacidadeConcentracao" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Salvar Avaliação</button>
+            </form>
+        </div>
+
+        <!-- TAB RELATÓRIOS -->
+        <div id="relatorios" class="tab-content">
+            <div class="reports-section">
+                <h2>Relatórios de Avaliação</h2>
+                
+                <div class="filters">
+                    <div class="form-group">
+                        <label for="filtroSetor">Filtrar por Setor:</label>
+                        <select id="filtroSetor">
+                            <option value="">Todos os Setores</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="gerarRelatorios()" class="btn-primary">Gerar Relatórios</button>
+                </div>
+
+                <div id="relatoriosContainer">
+                    <div class="report-group">
+                        <h3>Grupo 1 - Preparo e Qualificação</h3>
+                        <div class="chart-container">
+                            <canvas id="chartGrupo1"></canvas>
+                        </div>
+                        <div id="tabelaGrupo1" class="table-container"></div>
+                    </div>
+
+                    <div class="report-group">
+                        <h3>Grupo 2 - Capacidade de Trabalho em Equipe</h3>
+                        <div class="chart-container">
+                            <canvas id="chartGrupo2"></canvas>
+                        </div>
+                        <div id="tabelaGrupo2" class="table-container"></div>
+                    </div>
+
+                    <div class="report-group">
+                        <h3>Grupo 3 - Compromisso com Resultados</h3>
+                        <div class="chart-container">
+                            <canvas id="chartGrupo3"></canvas>
+                        </div>
+                        <div id="tabelaGrupo3" class="table-container"></div>
+                    </div>
+
+                    <div class="report-group">
+                        <h3>Grupo 4 - Visão Institucional</h3>
+                        <div class="chart-container">
+                            <canvas id="chartGrupo4"></canvas>
+                        </div>
+                        <div id="tabelaGrupo4" class="table-container"></div>
+                    </div>
+
+                    <div class="report-group">
+                        <h3>Grupo 5 - Características Comportamentais</h3>
+                        <div class="chart-container">
+                            <canvas id="chartGrupo5"></canvas>
+                        </div>
+                        <div id="tabelaGrupo5" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB COMPARAÇÃO -->
+        <div id="comparacao" class="tab-content">
+            <div class="reports-section">
+                <h2>Comparação de Avaliações</h2>
+                
+                <div class="filters">
+                    <div class="form-group">
+                        <label for="filtroFuncionarioComp">Funcionário:</label>
+                        <select id="filtroFuncionarioComp">
+                            <option value="">Selecione um funcionário</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filtroSetorComp">Filtrar por Setor:</label>
+                        <select id="filtroSetorComp">
+                            <option value="">Todos os Setores</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="gerarComparacao()" class="btn-primary">Gerar Comparação</button>
+                </div>
+
+                <div id="comparacaoContainer">
+                    <div class="comparison-summary" id="comparisonSummary"></div>
+                    
+                    <div class="report-group">
+                        <h3>Comparação por Grupos de Critérios</h3>
+                        <div class="chart-container">
+                            <canvas id="chartComparacao"></canvas>
+                        </div>
+                        <div id="tabelaComparacao" class="table-container"></div>
+                    </div>
+
+                    <div class="report-group">
+                        <h3>Análise Detalhada por Critério</h3>
+                        <div id="analiseDetalhada" class="detailed-analysis"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
