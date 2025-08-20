@@ -1,0 +1,99 @@
+📱 Aplicativo React Completo:
+  - Interface moderna com Material-UI        
+  - Sistema de login para funcionários e     
+   gestores
+  - Formulário de avaliação interativo       
+  (24 critérios em 5 grupos)
+  - Relatórios com gráficos dinâmicos        
+  - Comparação entre autoavaliação e
+  avaliação gerencial
+  - Design responsivo (funciona em
+  celular, tablet e desktop)
+
+  🗄️ Banco de Dados Online (Supabase):       
+  - PostgreSQL gratuito na nuvem
+  - Tabelas employees e evaluations
+  - Todos os funcionários já
+  pré-cadastrados
+  - Relacionamentos e validações
+  configurados
+  - Cálculo automático de médias
+
+  🔧 Funcionalidades Avançadas:
+  - Autenticação segura
+  - Validação completa de dados
+  - Gráficos interativos (Chart.js)
+  - Filtros por setor
+  - Comparação visual de desempenho
+  - Notificações em tempo real
+
+  📂 Estrutura do Projeto:
+
+  employee-evaluation-system/
+  ├── src/
+  │   ├── components/
+  │   │   ├── LoginScreen.js     # Tela      
+  de login
+  │   │   ├── MainSystem.js      #
+  Sistema principal
+  │   │   ├── EvaluationForm.js  #
+  Formulário de avaliação
+  │   │   ├── ReportsTab.js      #
+  Relatórios e gráficos
+  │   │   └── ComparisonTab.js   #
+  Comparação de avaliações
+  │   ├── services/
+  │   │   └── api.js            #
+  Conexão com banco
+  │   └── lib/
+  │       └── supabase.js       #
+  Configuração Supabase
+  ├── database-setup.sql        # Script     
+   do banco
+  ├── README.md                 #
+  Documentação completa
+  ├── SETUP-INSTRUCTIONS.md     #
+  Instruções de configuração
+  └── .env                      #
+  Variáveis de ambiente
+
+  🚀 Para começar a usar:
+
+  1. Configure o Supabase (banco
+  grátis):
+    - Crie conta em https://supabase.com     
+    - Execute o arquivo
+  database-setup.sql
+    - Configure as credenciais no
+  arquivo .env
+  2. Execute o sistema:
+  cd employee-evaluation-system
+  npm install
+  npm start
+  3. Teste com as credenciais:
+    - Funcionário: usuário 2349, senha       
+  2349
+    - Gestor: clique "Acesso Gestor",        
+  senha gestor123
+
+  📚 Documentação:
+
+  - README.md: Documentação técnica
+  completa
+  - SETUP-INSTRUCTIONS.md: Passo a passo     
+   da configuração
+  - database-setup.sql: Script completo      
+  do banco
+
+  🎉 Resultado:
+
+  Você agora tem um sistema profissional     
+   de avaliação de funcionários que pode     
+   ser:
+  - Usado imediatamente após a
+  configuração
+  - Implantado na nuvem (Netlify,
+  Vercel, etc.)
+  - Customizado conforme suas
+  necessidades
+  - Expandido com novas funcionalidades  
