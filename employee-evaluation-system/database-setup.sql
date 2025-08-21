@@ -1,9 +1,6 @@
 -- Database setup for Employee Evaluation System
 -- Run this SQL in your Supabase SQL Editor
 
--- Enable Row Level Security
-ALTER DATABASE postgres SET "app.jwt_secret" TO 'your-jwt-secret';
-
 -- Create employees table
 CREATE TABLE IF NOT EXISTS employees (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -11,7 +8,6 @@ CREATE TABLE IF NOT EXISTS employees (
     nome VARCHAR(255) NOT NULL,
     setor VARCHAR(255) NOT NULL,
     is_gestor BOOLEAN DEFAULT FALSE,
-    senha VARCHAR(255) DEFAULT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW())
 );
@@ -19,7 +15,8 @@ CREATE TABLE IF NOT EXISTS employees (
 -- Create evaluations table
 CREATE TABLE IF NOT EXISTS evaluations (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-    employee_matricula VARCHAR(10) REFERENCES employees(matricula),
+    employee_id UUID REFERENCES employees(id) ON DELETE CASCADE,
+    employee_matricula VARCHAR(10) NOT NULL,
     evaluator_name VARCHAR(255) NOT NULL,
     evaluation_type VARCHAR(50) NOT NULL CHECK (evaluation_type IN ('autoavaliacao', 'gestao')),
     
@@ -134,9 +131,44 @@ CREATE INDEX idx_employees_setor ON employees(setor);
 ALTER TABLE employees ENABLE ROW LEVEL SECURITY;
 ALTER TABLE evaluations ENABLE ROW LEVEL SECURITY;
 
--- Create policies for public access (you may want to restrict these based on your needs)
-CREATE POLICY "Public access to employees" ON employees FOR ALL TO public USING (true);
-CREATE POLICY "Public access to evaluations" ON evaluations FOR ALL TO public USING (true);
+-- Create more secure policies
+-- Allow read access to employees for authenticated users
+CREATE POLICY "Allow read employees" ON employees 
+FOR SELECT TO authenticated USING (true);
+
+-- Allow insert/update for employees (for system operations)
+CREATE POLICY "Allow insert employees" ON employees 
+FOR INSERT TO authenticated WITH CHECK (true);
+
+CREATE POLICY "Allow update employees" ON employees 
+FOR UPDATE TO authenticated USING (true);
+
+-- Allow read access to evaluations for authenticated users
+CREATE POLICY "Allow read evaluations" ON evaluations 
+FOR SELECT TO authenticated USING (true);
+
+-- Allow insert/update/delete for evaluations
+CREATE POLICY "Allow insert evaluations" ON evaluations 
+FOR INSERT TO authenticated WITH CHECK (true);
+
+CREATE POLICY "Allow update evaluations" ON evaluations 
+FOR UPDATE TO authenticated USING (true);
+
+CREATE POLICY "Allow delete evaluations" ON evaluations 
+FOR DELETE TO authenticated USING (true);
+
+-- Also allow anonymous access for the demo (you can remove this for production)
+CREATE POLICY "Allow anonymous read employees" ON employees 
+FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Allow anonymous read evaluations" ON evaluations 
+FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Allow anonymous insert evaluations" ON evaluations 
+FOR INSERT TO anon WITH CHECK (true);
+
+CREATE POLICY "Allow anonymous update evaluations" ON evaluations 
+FOR UPDATE TO anon USING (true);
 
 -- Function to update average score automatically
 CREATE OR REPLACE FUNCTION update_evaluation_average()

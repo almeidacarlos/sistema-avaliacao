@@ -132,6 +132,21 @@ export const evaluationAPI = {
   async save(evaluationData) {
     const { employee_matricula, evaluation_type } = evaluationData
     
+    // First, get the employee ID from matricula
+    const { data: employee, error: empError } = await supabase
+      .from('employees')
+      .select('id')
+      .eq('matricula', employee_matricula)
+      .single()
+    
+    if (empError) throw empError
+    
+    // Add employee_id to the evaluation data
+    const dataWithEmployeeId = {
+      ...evaluationData,
+      employee_id: employee.id
+    }
+    
     // Check if evaluation already exists
     const { data: existing, error: checkError } = await supabase
       .from('evaluations')
@@ -148,7 +163,7 @@ export const evaluationAPI = {
       // Update existing evaluation
       const { data, error } = await supabase
         .from('evaluations')
-        .update(evaluationData)
+        .update(dataWithEmployeeId)
         .eq('id', existing.id)
         .select()
         .single()
@@ -159,7 +174,7 @@ export const evaluationAPI = {
       // Create new evaluation
       const { data, error } = await supabase
         .from('evaluations')
-        .insert(evaluationData)
+        .insert(dataWithEmployeeId)
         .select()
         .single()
       
@@ -276,7 +291,7 @@ export const calculationUtils = {
     }
 
     // Calculate overall average
-    const totalSum = evaluations.reduce((sum, eval) => sum + (eval.average_score || 0), 0)
+    const totalSum = evaluations.reduce((sum, evaluation) => sum + (evaluation.average_score || 0), 0)
     stats.averageScore = totalSum / evaluations.length
 
     // Group by evaluation type

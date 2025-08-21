@@ -134,7 +134,7 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
         
         group.criteria.forEach(criterion => {
           const scores = evaluationsData
-            .map(eval => eval[criterion])
+            .map(evaluation => evaluation[criterion])
             .filter(score => score !== null && score !== undefined);
           
           if (scores.length > 0) {
@@ -213,21 +213,21 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
 
   return (
     <Box>
-      <Typography variant=\"h4\" component=\"h2\" gutterBottom sx={{ mb: 4 }}>
+      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4 }}>
         Relatórios de Avaliação
       </Typography>
 
       {/* Filters */}
       <Paper elevation={1} sx={{ p: 3, mb: 4, bgcolor: 'background.default' }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems=\"end\">
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems="end">
           <FormControl sx={{ minWidth: 250 }}>
             <InputLabel>Filtrar por Setor</InputLabel>
             <Select
               value={selectedSetor}
-              label=\"Filtrar por Setor\"
+              label="Filtrar por Setor"
               onChange={(e) => setSelectedSetor(e.target.value)}
             >
-              <MenuItem value=\"\">Todos os Setores</MenuItem>
+              <MenuItem value="">Todos os Setores</MenuItem>
               {setores.map((setor) => (
                 <MenuItem key={setor} value={setor}>
                   {setor}
@@ -237,8 +237,8 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
           </FormControl>
 
           <Button
-            variant=\"contained\"
-            startIcon={loading ? <CircularProgress size={20} color=\"inherit\" /> : <ReportIcon />}
+            variant="contained"
+            startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <ReportIcon />}
             onClick={generateReports}
             disabled={loading}
             sx={{
@@ -260,8 +260,8 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
             <Grid item xs={12} key={groupKey}>
               <Paper elevation={2} sx={{ p: 4 }}>
                 <Typography 
-                  variant=\"h5\" 
-                  component=\"h3\" 
+                  variant="h5" 
+                  component="h3" 
                   gutterBottom 
                   sx={{ 
                     borderBottom: 2, 
@@ -323,7 +323,7 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
                               <Chip
                                 label={evaluation.evaluation_type === 'autoavaliacao' ? 'Autoavaliação' : 'Gestão'}
                                 color={evaluation.evaluation_type === 'autoavaliacao' ? 'primary' : 'secondary'}
-                                size=\"small\"
+                                size="small"
                               />
                             </TableCell>
                             {criteriaGroups[groupKey].criteria.map(criterion => (
@@ -331,8 +331,8 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
                                 <Chip
                                   label={evaluation[criterion]}
                                   color={getScoreColor(evaluation[criterion])}
-                                  size=\"small\"
-                                  variant=\"outlined\"
+                                  size="small"
+                                  variant="outlined"
                                 />
                               </TableCell>
                             ))}
@@ -340,7 +340,7 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
                               <Chip
                                 label={`${groupAverage.toFixed(2)} - ${getScoreLabel(groupAverage)}`}
                                 color={getScoreColor(groupAverage)}
-                                size=\"small\"
+                                size="small"
                               />
                             </TableCell>
                           </TableRow>
@@ -357,8 +357,8 @@ const ReportsTab = ({ user, isManager, showNotification }) => {
 
       {!reports && !loading && (
         <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
-          <Typography variant=\"h6\" color=\"text.secondary\">
-            Selecione os filtros e clique em \"Gerar Relatórios\" para visualizar os dados
+          <Typography variant="h6" color="text.secondary">
+            Selecione os filtros e clique em "Gerar Relatórios" para visualizar os dados
           </Typography>
         </Paper>
       )}

@@ -74,7 +74,7 @@ const criteriaGroups = {
 
 const RatingButtons = ({ value, onChange, disabled }) => {
   return (
-    <ButtonGroup variant=\"outlined\" size=\"small\" sx={{ mt: 1 }}>
+    <ButtonGroup variant="outlined" size="small" sx={{ mt: 1 }}>
       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((rating) => (
         <Button
           key={rating}
@@ -128,15 +128,12 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
 
   const configureFormByUserType = () => {
     if (!isManager) {
-      // Regular employee - self evaluation only
       setSelectedEmployee(user.matricula);
       setEvaluationType('autoavaliacao');
     } else if (user.matricula === 'ADMIN') {
-      // Admin - can evaluate anyone with any type
       setEvaluationType('');
       setSelectedEmployee('');
     } else {
-      // Manager - can only do manager evaluations
       setEvaluationType('gestao');
       setSelectedEmployee('');
     }
@@ -148,7 +145,6 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
       [criterion]: value
     });
     
-    // Remove error for this criterion if it exists
     setErrors(errors.filter(error => error !== criterion));
   };
 
@@ -163,7 +159,6 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
       newErrors.push('tipo');
     }
 
-    // Check all criteria are rated
     const allCriteria = Object.values(criteriaGroups).flatMap(group => 
       group.criteria.map(criterion => criterion.key)
     );
@@ -202,7 +197,6 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
       await evaluationAPI.save(evaluationData);
       showNotification('Avaliação salva com sucesso!', 'success');
       
-      // Reset form
       setRatings({});
       if (isManager && user.matricula !== 'ADMIN') {
         setSelectedEmployee('');
@@ -239,7 +233,7 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
 
   if (loading) {
     return (
-      <Box display=\"flex\" justifyContent=\"center\" alignItems=\"center\" minHeight=\"300px\">
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
         <CircularProgress />
       </Box>
     );
@@ -247,14 +241,13 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
 
   return (
     <Box>
-      <Typography variant=\"h4\" component=\"h2\" gutterBottom sx={{ mb: 4 }}>
+      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4 }}>
         Formulário de Avaliação
       </Typography>
 
       <form onSubmit={handleSubmit}>
-        {/* Form Header */}
         <Paper elevation={1} sx={{ p: 3, mb: 4, bgcolor: 'background.default' }}>
-          <Typography variant=\"h6\" gutterBottom>
+          <Typography variant="h6" gutterBottom>
             Dados da Avaliação
           </Typography>
           
@@ -264,7 +257,7 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
                 <InputLabel>Funcionário</InputLabel>
                 <Select
                   value={selectedEmployee}
-                  label=\"Funcionário\"
+                  label="Funcionário"
                   onChange={(e) => setSelectedEmployee(e.target.value)}
                   disabled={!isManager || saving}
                 >
@@ -282,7 +275,7 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
                 <InputLabel>Tipo de Avaliação</InputLabel>
                 <Select
                   value={evaluationType}
-                  label=\"Tipo de Avaliação\"
+                  label="Tipo de Avaliação"
                   onChange={(e) => setEvaluationType(e.target.value)}
                   disabled={!isManager || user.matricula !== 'ADMIN' || saving}
                 >
@@ -297,12 +290,11 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
           </Grid>
         </Paper>
 
-        {/* Criteria Groups */}
         {Object.entries(criteriaGroups).map(([groupKey, group]) => (
           <Paper key={groupKey} elevation={1} sx={{ p: 3, mb: 3 }}>
             <Typography 
-              variant=\"h5\" 
-              component=\"h3\" 
+              variant="h5" 
+              component="h3" 
               gutterBottom 
               sx={{ 
                 borderBottom: 2, 
@@ -332,7 +324,7 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
                       }
                     }}
                   >
-                    <Typography variant=\"h6\" component=\"h4\" gutterBottom>
+                    <Typography variant="h6" component="h4" gutterBottom>
                       {criterion.label}
                     </Typography>
                     
@@ -343,7 +335,7 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
                     />
                     
                     {errors.includes(criterion.key) && (
-                      <Alert severity=\"error\" sx={{ mt: 1, py: 0 }}>
+                      <Alert severity="error" sx={{ mt: 1, py: 0 }}>
                         Avaliação obrigatória
                       </Alert>
                     )}
@@ -354,13 +346,12 @@ const EvaluationForm = ({ user, isManager, showNotification }) => {
           </Paper>
         ))}
 
-        {/* Submit Button */}
-        <Box display=\"flex\" justifyContent=\"center\" sx={{ mt: 4 }}>
+        <Box display="flex" justifyContent="center" sx={{ mt: 4 }}>
           <Button
-            type=\"submit\"
-            variant=\"contained\"
-            size=\"large\"
-            startIcon={saving ? <CircularProgress size={20} color=\"inherit\" /> : <SaveIcon />}
+            type="submit"
+            variant="contained"
+            size="large"
+            startIcon={saving ? <CircularProgress size={20} color="inherit" /> : <SaveIcon />}
             disabled={saving}
             sx={{
               py: 2,

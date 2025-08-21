@@ -52,9 +52,9 @@ const criteriaGroups = {
 };
 
 const DifferenceIcon = ({ difference }) => {
-  if (difference > 0) return <TrendingUp color=\"success\" />;
-  if (difference < 0) return <TrendingDown color=\"error\" />;
-  return <TrendingFlat color=\"disabled\" />;
+  if (difference > 0) return <TrendingUp color="success" />;
+  if (difference < 0) return <TrendingDown color="error" />;
+  return <TrendingFlat color="disabled" />;
 };
 
 const getDifferenceColor = (difference) => {
@@ -236,24 +236,24 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
 
   return (
     <Box>
-      <Typography variant=\"h4\" component=\"h2\" gutterBottom sx={{ mb: 4 }}>
+      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4 }}>
         Comparação de Avaliações
       </Typography>
 
       {/* Filters */}
       <Paper elevation={1} sx={{ p: 3, mb: 4, bgcolor: 'background.default' }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems=\"end\">
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems="end">
           <FormControl sx={{ minWidth: 250 }}>
             <InputLabel>Funcionário</InputLabel>
             <Select
               value={selectedEmployee}
-              label=\"Funcionário\"
+              label="Funcionário"
               onChange={(e) => {
                 setSelectedEmployee(e.target.value);
                 if (e.target.value) setSelectedSetor('');
               }}
             >
-              <MenuItem value=\"\">Selecione um funcionário</MenuItem>
+              <MenuItem value="">Selecione um funcionário</MenuItem>
               {employees.map((employee) => (
                 <MenuItem key={employee.matricula} value={employee.matricula}>
                   {employee.nome} - {employee.setor}
@@ -266,13 +266,13 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
             <InputLabel>Filtrar por Setor</InputLabel>
             <Select
               value={selectedSetor}
-              label=\"Filtrar por Setor\"
+              label="Filtrar por Setor"
               onChange={(e) => {
                 setSelectedSetor(e.target.value);
                 if (e.target.value) setSelectedEmployee('');
               }}
             >
-              <MenuItem value=\"\">Todos os Setores</MenuItem>
+              <MenuItem value="">Todos os Setores</MenuItem>
               {setores.map((setor) => (
                 <MenuItem key={setor} value={setor}>
                   {setor}
@@ -282,8 +282,8 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
           </FormControl>
 
           <Button
-            variant=\"contained\"
-            startIcon={loading ? <CircularProgress size={20} color=\"inherit\" /> : <CompareIcon />}
+            variant="contained"
+            startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <CompareIcon />}
             onClick={generateComparison}
             disabled={loading}
             sx={{
@@ -304,18 +304,18 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
           {/* Summary */}
           <Grid item xs={12}>
             <Paper elevation={2} sx={{ p: 4 }}>
-              <Typography variant=\"h5\" gutterBottom sx={{ color: 'primary.main' }}>
+              <Typography variant="h5" gutterBottom sx={{ color: 'primary.main' }}>
                 Resumo da Comparação - {comparison.employee.nome}
               </Typography>
               
               <Grid container spacing={3} sx={{ mt: 2 }}>
                 <Grid item xs={12} md={4}>
-                  <Card variant=\"outlined\">
+                  <Card variant="outlined">
                     <CardContent sx={{ textAlign: 'center' }}>
-                      <Typography variant=\"h6\" color=\"primary\">
+                      <Typography variant="h6" color="primary">
                         Autoavaliação
                       </Typography>
-                      <Typography variant=\"h4\" sx={{ my: 1 }}>
+                      <Typography variant="h4" sx={{ my: 1 }}>
                         {comparison.selfEvaluation.average_score?.toFixed(2) || 'N/A'}
                       </Typography>
                     </CardContent>
@@ -323,12 +323,12 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
                 </Grid>
                 
                 <Grid item xs={12} md={4}>
-                  <Card variant=\"outlined\">
+                  <Card variant="outlined">
                     <CardContent sx={{ textAlign: 'center' }}>
-                      <Typography variant=\"h6\" color=\"secondary\">
+                      <Typography variant="h6" color="secondary">
                         Avaliação do Gestor
                       </Typography>
-                      <Typography variant=\"h4\" sx={{ my: 1 }}>
+                      <Typography variant="h4" sx={{ my: 1 }}>
                         {comparison.managerEvaluation.average_score?.toFixed(2) || 'N/A'}
                       </Typography>
                     </CardContent>
@@ -336,19 +336,19 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
                 </Grid>
                 
                 <Grid item xs={12} md={4}>
-                  <Card variant=\"outlined\">
+                  <Card variant="outlined">
                     <CardContent sx={{ textAlign: 'center' }}>
-                      <Typography variant=\"h6\">
+                      <Typography variant="h6">
                         Diferença
                       </Typography>
-                      <Stack direction=\"row\" alignItems=\"center\" justifyContent=\"center\" sx={{ my: 1 }}>
+                      <Stack direction="row" alignItems="center" justifyContent="center" sx={{ my: 1 }}>
                         <DifferenceIcon 
                           difference={
                             (comparison.selfEvaluation.average_score || 0) - 
                             (comparison.managerEvaluation.average_score || 0)
                           } 
                         />
-                        <Typography variant=\"h4\" sx={{ ml: 1 }}>
+                        <Typography variant="h4" sx={{ ml: 1 }}>
                           {formatDifference(
                             (comparison.selfEvaluation.average_score || 0) - 
                             (comparison.managerEvaluation.average_score || 0)
@@ -360,10 +360,10 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
                 </Grid>
               </Grid>
 
-              <Typography variant=\"body1\" sx={{ mt: 3 }}>
+              <Typography variant="body1" sx={{ mt: 3 }}>
                 <strong>Setor:</strong> {comparison.employee.setor}
               </Typography>
-              <Typography variant=\"body2\" color=\"text.secondary\">
+              <Typography variant="body2" color="text.secondary">
                 <strong>Data da última atualização:</strong> {' '}
                 {new Date(Math.max(
                   new Date(comparison.selfEvaluation.created_at),
@@ -376,7 +376,7 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
           {/* Group Comparison Chart */}
           <Grid item xs={12}>
             <Paper elevation={2} sx={{ p: 4 }}>
-              <Typography variant=\"h6\" gutterBottom>
+              <Typography variant="h6" gutterBottom>
                 Comparação por Grupos de Critérios
               </Typography>
               <Box sx={{ height: 400 }}>
@@ -388,48 +388,48 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
           {/* Detailed Analysis */}
           <Grid item xs={12}>
             <Paper elevation={2} sx={{ p: 4 }}>
-              <Typography variant=\"h6\" gutterBottom>
+              <Typography variant="h6" gutterBottom>
                 Análise Detalhada por Critério
               </Typography>
               
               <Grid container spacing={3} sx={{ mt: 2 }}>
                 {Object.entries(comparison.detailedComparison).map(([groupKey, criteria]) => (
                   <Grid item xs={12} key={groupKey}>
-                    <Typography variant=\"h6\" sx={{ mb: 2, color: 'secondary.main' }}>
+                    <Typography variant="h6" sx={{ mb: 2, color: 'secondary.main' }}>
                       {criteriaGroups[groupKey].name}
                     </Typography>
                     
                     <Grid container spacing={2}>
                       {criteria.map((item, index) => (
                         <Grid item xs={12} md={6} lg={4} key={index}>
-                          <Card variant=\"outlined\" sx={{ height: '100%' }}>
+                          <Card variant="outlined" sx={{ height: '100%' }}>
                             <CardContent>
-                              <Typography variant=\"subtitle1\" gutterBottom>
+                              <Typography variant="subtitle1" gutterBottom>
                                 {item.label}
                               </Typography>
                               
-                              <Stack direction=\"row\" justifyContent=\"space-between\" sx={{ mb: 1 }}>
-                                <Typography variant=\"body2\">Auto:</Typography>
-                                <Chip label={item.selfScore} size=\"small\" />
+                              <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                                <Typography variant="body2">Auto:</Typography>
+                                <Chip label={item.selfScore} size="small" />
                               </Stack>
                               
-                              <Stack direction=\"row\" justifyContent=\"space-between\" sx={{ mb: 2 }}>
-                                <Typography variant=\"body2\">Gestor:</Typography>
-                                <Chip label={item.managerScore} size=\"small\" />
+                              <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                                <Typography variant="body2">Gestor:</Typography>
+                                <Chip label={item.managerScore} size="small" />
                               </Stack>
                               
                               <Divider sx={{ my: 1 }} />
                               
-                              <Stack direction=\"row\" alignItems=\"center\" justifyContent=\"space-between\">
-                                <Typography variant=\"body2\" fontWeight=\"bold\">
+                              <Stack direction="row" alignItems="center" justifyContent="space-between">
+                                <Typography variant="body2" fontWeight="bold">
                                   Diferença:
                                 </Typography>
-                                <Stack direction=\"row\" alignItems=\"center\">
+                                <Stack direction="row" alignItems="center">
                                   <DifferenceIcon difference={item.difference} />
                                   <Chip
                                     label={formatDifference(item.difference)}
                                     color={getDifferenceColor(item.difference)}
-                                    size=\"small\"
+                                    size="small"
                                     sx={{ ml: 1 }}
                                   />
                                 </Stack>
@@ -449,8 +449,8 @@ const ComparisonTab = ({ user, isManager, showNotification }) => {
 
       {!comparison && !loading && (
         <Paper elevation={1} sx={{ p: 4, textAlign: 'center' }}>
-          <Typography variant=\"h6\" color=\"text.secondary\">
-            Selecione um funcionário ou setor e clique em \"Gerar Comparação\" para visualizar os dados
+          <Typography variant="h6" color="text.secondary">
+            Selecione um funcionário ou setor e clique em "Gerar Comparação" para visualizar os dados
           </Typography>
         </Paper>
       )}

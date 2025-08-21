@@ -9,18 +9,25 @@ Antes de executar o sistema, você precisa fazer algumas configurações:
 1. **Criar conta no Supabase:**
    - Acesse: https://supabase.com
    - Crie uma conta gratuita
-   - Crie um novo projeto
+   - Crie um novo projeto (escolha uma região próxima)
 
 2. **Executar Script SQL:**
    - No painel do Supabase, vá para: **SQL Editor**
-   - Copie e cole o conteúdo do arquivo `database-setup.sql`
-   - Execute o script
+   - Clique em "New Query"
+   - Copie e cole **TODO O CONTEÚDO** do arquivo `database-setup.sql`
+   - Clique em "Run" (ou pressione Ctrl+Enter)
+   - ✅ Aguarde a confirmação de sucesso
 
-3. **Obter credenciais:**
+3. **Verificar se funcionou:**
+   - Vá para: **Table Editor**
+   - Você deve ver as tabelas: `employees` e `evaluations`
+   - A tabela `employees` deve ter dados (funcionários)
+
+4. **Obter credenciais:**
    - Vá para: **Settings > API**
    - Copie:
-     - **Project URL**
-     - **anon/public key**
+     - **Project URL** (algo como: https://xxxxx.supabase.co)
+     - **anon/public key** (uma chave longa)
 
 ### 2. Configurar Variáveis de Ambiente
 
@@ -53,6 +60,15 @@ npm start
 ```
 http://localhost:3000
 ```
+
+### 6. Verificar se está funcionando
+
+1. **Tela de login deve aparecer**
+2. **Teste login de funcionário:**
+   - Usuário: `2349`
+   - Senha: `2349`
+3. **Se funcionou:** você verá o sistema principal
+4. **Se não funcionou:** verifique o console do navegador (F12)
 
 ## 📋 Credenciais de Teste
 
