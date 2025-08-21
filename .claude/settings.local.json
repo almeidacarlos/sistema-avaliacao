@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(touch:*)",
+      "Bash(npm run build:*)",
+      "Bash(move LoginScreen.js LoginScreen_old.js)",
+      "Bash(move LoginScreen_new.js LoginScreen.js)",
+      "Bash(mv:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
