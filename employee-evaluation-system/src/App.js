@@ -5,6 +5,7 @@ import { Container, Alert, Snackbar } from '@mui/material';
 
 import LoginScreen from './components/LoginScreen';
 import MainSystem from './components/MainSystem';
+import { initializeEmployees, testFirebaseConnection } from './initializeFirestore';
 import './App.css';
 
 const theme = createTheme({
@@ -68,6 +69,27 @@ function App() {
   const [notification, setNotification] = useState({ open: false, message: '', severity: 'info' });
 
   useEffect(() => {
+    // Initialize Firebase and populate initial data
+    const initializeApp = async () => {
+      try {
+        console.log('Initializing Firebase connection...');
+        const isConnected = await testFirebaseConnection();
+        
+        if (isConnected) {
+          console.log('Firebase connected successfully');
+          await initializeEmployees();
+        } else {
+          console.error('Failed to connect to Firebase');
+          showNotification('Erro ao conectar com o banco de dados', 'error');
+        }
+      } catch (error) {
+        console.error('Error initializing app:', error);
+        showNotification('Erro ao inicializar aplicação', 'error');
+      }
+    };
+
+    initializeApp();
+
     // Check if user was logged in previously (optional - for development)
     const savedUser = localStorage.getItem('currentUser');
     if (savedUser) {

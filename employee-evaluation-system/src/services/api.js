@@ -1,71 +1,104 @@
-import { supabase } from '../lib/supabase'
+import { db } from '../lib/firebase'
+import { 
+  collection, 
+  doc, 
+  getDocs, 
+  getDoc, 
+  query, 
+  where, 
+  orderBy, 
+  addDoc, 
+  updateDoc, 
+  deleteDoc,
+  setDoc 
+} from 'firebase/firestore'
 
 // Employee API functions
 export const employeeAPI = {
   // Get all employees
   async getAll() {
-    const { data, error } = await supabase
-      .from('employees')
-      .select('*')
-      .order('nome')
-    
-    if (error) throw error
-    return data
+    try {
+      const q = query(collection(db, 'employees'), orderBy('nome'))
+      const querySnapshot = await getDocs(q)
+      return querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }))
+    } catch (error) {
+      throw error
+    }
   },
 
   // Get employee by matricula
   async getByMatricula(matricula) {
-    const { data, error } = await supabase
-      .from('employees')
-      .select('*')
-      .eq('matricula', matricula)
-      .single()
-    
-    if (error) throw error
-    return data
+    try {
+      const q = query(collection(db, 'employees'), where('matricula', '==', matricula))
+      const querySnapshot = await getDocs(q)
+      
+      if (querySnapshot.empty) {
+        throw new Error('Employee not found')
+      }
+      
+      const doc = querySnapshot.docs[0]
+      return {
+        id: doc.id,
+        ...doc.data()
+      }
+    } catch (error) {
+      throw error
+    }
   },
 
   // Get employees by setor
   async getBySetor(setor) {
-    const { data, error } = await supabase
-      .from('employees')
-      .select('*')
-      .eq('setor', setor)
-      .order('nome')
-    
-    if (error) throw error
-    return data
+    try {
+      const q = query(
+        collection(db, 'employees'), 
+        where('setor', '==', setor),
+        orderBy('nome')
+      )
+      const querySnapshot = await getDocs(q)
+      return querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }))
+    } catch (error) {
+      throw error
+    }
   },
 
   // Get all unique setores
   async getSetores() {
-    const { data, error } = await supabase
-      .from('employees')
-      .select('setor')
-      .order('setor')
-    
-    if (error) throw error
-    
-    // Get unique setores
-    const uniqueSetores = [...new Set(data.map(item => item.setor))]
-    return uniqueSetores
+    try {
+      const querySnapshot = await getDocs(collection(db, 'employees'))
+      const setores = new Set()
+      
+      querySnapshot.docs.forEach(doc => {
+        const data = doc.data()
+        if (data.setor) {
+          setores.add(data.setor)
+        }
+      })
+      
+      return Array.from(setores).sort()
+    } catch (error) {
+      throw error
+    }
   },
 
   // Authenticate employee
   async authenticate(matricula, senha) {
-    const { data, error } = await supabase
-      .from('employees')
-      .select('*')
-      .eq('matricula', matricula)
-      .single()
-    
-    if (error) throw error
-    
-    // Simple authentication - using matricula as password
-    if (data && senha === matricula) {
-      return data
-    } else {
-      throw new Error('Invalid credentials')
+    try {
+      const employee = await this.getByMatricula(matricula)
+      
+      // Simple authentication - using matricula as password
+      if (employee && senha === matricula) {
+        return employee
+      } else {
+        throw new Error('Invalid credentials')
+      }
+    } catch (error) {
+      throw error
     }
   }
 }
@@ -74,154 +107,199 @@ export const employeeAPI = {
 export const evaluationAPI = {
   // Get all evaluations
   async getAll() {
-    const { data, error } = await supabase
-      .from('evaluations')
-      .select(`
-        *,
-        employees (
-          matricula,
-          nome,
-          setor
-        )
-      `)
-      .order('created_at', { ascending: false })
-    
-    if (error) throw error
-    return data
+    try {
+      const q = query(collection(db, 'evaluations'), orderBy('created_at', 'desc'))
+      const querySnapshot = await getDocs(q)
+      
+      const evaluations = []
+      for (const evalDoc of querySnapshot.docs) {
+        const evalData = evalDoc.data()
+        
+        // Get employee data
+        try {
+          const employee = await employeeAPI.getByMatricula(evalData.employee_matricula)
+          evaluations.push({
+            id: evalDoc.id,
+            ...evalData,
+            employees: {
+              matricula: employee.matricula,
+              nome: employee.nome,
+              setor: employee.setor
+            }
+          })
+        } catch (error) {
+          // If employee not found, still include evaluation without employee data
+          evaluations.push({
+            id: evalDoc.id,
+            ...evalData,
+            employees: null
+          })
+        }
+      }
+      
+      return evaluations
+    } catch (error) {
+      throw error
+    }
   },
 
   // Get evaluations by employee matricula
   async getByEmployee(matricula) {
-    const { data, error } = await supabase
-      .from('evaluations')
-      .select(`
-        *,
-        employees (
-          matricula,
-          nome,
-          setor
-        )
-      `)
-      .eq('employee_matricula', matricula)
-      .order('created_at', { ascending: false })
-    
-    if (error) throw error
-    return data
+    try {
+      const q = query(
+        collection(db, 'evaluations'), 
+        where('employee_matricula', '==', matricula),
+        orderBy('created_at', 'desc')
+      )
+      const querySnapshot = await getDocs(q)
+      
+      const evaluations = []
+      const employee = await employeeAPI.getByMatricula(matricula)
+      
+      querySnapshot.docs.forEach(doc => {
+        evaluations.push({
+          id: doc.id,
+          ...doc.data(),
+          employees: {
+            matricula: employee.matricula,
+            nome: employee.nome,
+            setor: employee.setor
+          }
+        })
+      })
+      
+      return evaluations
+    } catch (error) {
+      throw error
+    }
   },
 
   // Get evaluations by setor
   async getBySetor(setor) {
-    const { data, error } = await supabase
-      .from('evaluations')
-      .select(`
-        *,
-        employees (
-          matricula,
-          nome,
-          setor
-        )
-      `)
-      .eq('employees.setor', setor)
-      .order('created_at', { ascending: false })
-    
-    if (error) throw error
-    return data
+    try {
+      // First get all employees from this setor
+      const employees = await employeeAPI.getBySetor(setor)
+      const matriculas = employees.map(emp => emp.matricula)
+      
+      // Get evaluations for these employees
+      const evaluations = []
+      
+      for (const matricula of matriculas) {
+        const empEvaluations = await this.getByEmployee(matricula)
+        evaluations.push(...empEvaluations)
+      }
+      
+      // Sort by created_at desc
+      evaluations.sort((a, b) => {
+        const dateA = a.created_at?.toDate?.() || new Date(a.created_at)
+        const dateB = b.created_at?.toDate?.() || new Date(b.created_at)
+        return dateB - dateA
+      })
+      
+      return evaluations
+    } catch (error) {
+      throw error
+    }
   },
 
   // Create or update evaluation
   async save(evaluationData) {
-    const { employee_matricula, evaluation_type } = evaluationData
-    
-    // First, get the employee ID from matricula
-    const { data: employee, error: empError } = await supabase
-      .from('employees')
-      .select('id')
-      .eq('matricula', employee_matricula)
-      .single()
-    
-    if (empError) throw empError
-    
-    // Add employee_id to the evaluation data
-    const dataWithEmployeeId = {
-      ...evaluationData,
-      employee_id: employee.id
-    }
-    
-    // Check if evaluation already exists
-    const { data: existing, error: checkError } = await supabase
-      .from('evaluations')
-      .select('id')
-      .eq('employee_matricula', employee_matricula)
-      .eq('evaluation_type', evaluation_type)
-      .single()
-    
-    if (checkError && checkError.code !== 'PGRST116') {
-      throw checkError
-    }
-
-    if (existing) {
-      // Update existing evaluation
-      const { data, error } = await supabase
-        .from('evaluations')
-        .update(dataWithEmployeeId)
-        .eq('id', existing.id)
-        .select()
-        .single()
+    try {
+      const { employee_matricula, evaluation_type } = evaluationData
       
-      if (error) throw error
-      return data
-    } else {
-      // Create new evaluation
-      const { data, error } = await supabase
-        .from('evaluations')
-        .insert(dataWithEmployeeId)
-        .select()
-        .single()
+      // Verify employee exists
+      await employeeAPI.getByMatricula(employee_matricula)
       
-      if (error) throw error
-      return data
+      // Calculate average score
+      const criteriaValues = [
+        'conhecimento_tecnico', 'capacidade_analitica', 'introducao_novas_praticas',
+        'organizacao', 'comunicacao', 'geracao_conhecimento', 'autodesenvolvimento',
+        'interacao', 'interlocucao', 'cooperacao', 'motivacao',
+        'orientacao_eficiencia', 'busca_orientacao', 'foco_superacao',
+        'interesse_instituicao', 'compromisso_valores', 'articulacao',
+        'equilibrio', 'relacionamento_interpessoal', 'iniciativa', 'automotivacao',
+        'empatia', 'discricao', 'disciplina', 'capacidade_concentracao'
+      ]
+      
+      const total = criteriaValues.reduce((sum, criteria) => {
+        return sum + (evaluationData[criteria] || 0)
+      }, 0)
+      
+      const average_score = total / criteriaValues.length
+      
+      const dataToSave = {
+        ...evaluationData,
+        average_score: parseFloat(average_score.toFixed(2)),
+        updated_at: new Date()
+      }
+      
+      // Check if evaluation already exists
+      const q = query(
+        collection(db, 'evaluations'),
+        where('employee_matricula', '==', employee_matricula),
+        where('evaluation_type', '==', evaluation_type)
+      )
+      const querySnapshot = await getDocs(q)
+      
+      if (!querySnapshot.empty) {
+        // Update existing evaluation
+        const docRef = querySnapshot.docs[0].ref
+        await updateDoc(docRef, dataToSave)
+        return {
+          id: querySnapshot.docs[0].id,
+          ...dataToSave
+        }
+      } else {
+        // Create new evaluation
+        dataToSave.created_at = new Date()
+        const docRef = await addDoc(collection(db, 'evaluations'), dataToSave)
+        return {
+          id: docRef.id,
+          ...dataToSave
+        }
+      }
+    } catch (error) {
+      throw error
     }
   },
 
   // Delete evaluation
   async delete(id) {
-    const { error } = await supabase
-      .from('evaluations')
-      .delete()
-      .eq('id', id)
-    
-    if (error) throw error
+    try {
+      await deleteDoc(doc(db, 'evaluations', id))
+    } catch (error) {
+      throw error
+    }
   },
 
   // Get statistics for reports
   async getStatistics(filters = {}) {
-    let query = supabase
-      .from('evaluations')
-      .select(`
-        *,
-        employees (
-          matricula,
-          nome,
-          setor
+    try {
+      let evaluations = await this.getAll()
+      
+      // Apply filters
+      if (filters.setor) {
+        evaluations = evaluations.filter(evaluation => 
+          evaluation.employees?.setor === filters.setor
         )
-      `)
-    
-    if (filters.setor) {
-      query = query.eq('employees.setor', filters.setor)
+      }
+      
+      if (filters.employee_matricula) {
+        evaluations = evaluations.filter(evaluation => 
+          evaluation.employee_matricula === filters.employee_matricula
+        )
+      }
+      
+      if (filters.evaluation_type) {
+        evaluations = evaluations.filter(evaluation => 
+          evaluation.evaluation_type === filters.evaluation_type
+        )
+      }
+      
+      return evaluations
+    } catch (error) {
+      throw error
     }
-    
-    if (filters.employee_matricula) {
-      query = query.eq('employee_matricula', filters.employee_matricula)
-    }
-    
-    if (filters.evaluation_type) {
-      query = query.eq('evaluation_type', filters.evaluation_type)
-    }
-    
-    const { data, error } = await query.order('created_at', { ascending: false })
-    
-    if (error) throw error
-    return data
   }
 }
 
